@@ -17,7 +17,9 @@ BT::NodeStatus SubRobotStatusAction::onTick(
     // RCLCPP_DEBUG(
     //   logger(), "[%s] new message, shooter_heat: %s", name().c_str(),
     //   std::to_string(last_msg->shooter_heat).c_str());
-    setOutput("robot_status", *last_msg);
+    if (last_msg->current_hp<=400)
+      // std::cerr << "血量值" << last_msg->current_hp<<'\n';
+      setOutput("robot_status", *last_msg);
   }
   return BT::NodeStatus::SUCCESS;
 }

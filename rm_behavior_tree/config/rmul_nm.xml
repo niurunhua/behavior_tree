@@ -27,10 +27,10 @@
             <IsTarget message="{target}"/>
             <RobotControl stop_gimbal_scan="True"
                           chassis_spin_vel="1500"
-                          mode="1"/>
+                          mode="2"/>
             <RobotControl stop_gimbal_scan="False"
                           chassis_spin_vel="1500"
-                          mode="1"/>
+                          mode="2"/>
           </WhileDoElse>
           <WhileDoElse>
             <Sequence>
@@ -61,15 +61,14 @@
                           set_area="Center"/>
                   <RobotControl stop_gimbal_scan="True"
                                 chassis_spin_vel="3000"
-                                mode="2"/>
+                                mode="1"/>
                   <RobotControl stop_gimbal_scan="True"
                                 chassis_spin_vel="1500"
-                                mode="2"/>
+                                mode="1"/>
                 </WhileDoElse>
                 <Sequence>
                   <RateController hz="1">
-                    <SendGoal name="Center"
-                              goal_pose="1.0;0;0; 0;0;0;1"
+                    <SendGoal goal_pose="3;10;0; 0;0;0;1"
                               action_name="navigate_to_pose"/>
                   </RateController>
                   <SetArea set_area="Center"
@@ -80,12 +79,11 @@
             <Sequence>
               <RobotControl stop_gimbal_scan="True"
                             chassis_spin_vel="1500"
-                            mode="2"/>
+                            mode="1"/>
               <RateController name="Retreat"
                               hz="1">
-                <SendGoal name="SupplyArea"
-                          goal_pose="0.1;-0.1;0; 0;0;0;1"
-                          action_name="navigate_to_pose"/>
+                <PubNav2Goal goal="-0.1;0.1;0"
+                             topic_name="goal_pose"/>
               </RateController>
               <SetArea set_area="SupplyArea"
                        area="{area}"/>
@@ -103,11 +101,6 @@
           </Sequence>
         </ReactiveSequence>
         <ReactiveSequence>
-          <RateController hz="1">
-            <SendGoal name="Home"
-                      goal_pose="0;0;0; 0;0;0;1"
-                      action_name="navigate_to_pose"/>
-          </RateController>
           <RobotControl stop_gimbal_scan="True"
                         chassis_spin_vel="1500"
                         mode="0"/>
@@ -172,6 +165,13 @@
                   default="0.3"/>
       <input_port name="message"
                   default="{current_location}"/>
+    </Action>
+    <Action ID="PubNav2Goal"
+            editable="true">
+      <input_port name="goal"
+                  default="0;0;0"/>
+      <input_port name="topic_name"
+                  default="__default__placeholder__"/>
     </Action>
     <Decorator ID="RateController">
       <input_port name="hz">Rate</input_port>

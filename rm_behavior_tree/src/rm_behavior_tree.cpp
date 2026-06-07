@@ -41,6 +41,7 @@ int main(int argc, char ** argv)
     "sub_target",
     "sub_robot_heat",
     "sub_robot_hurt",
+    "pub_nav2_goal",
   };
 
   const std::vector<std::string> bt_plugin_libs = {
@@ -80,7 +81,7 @@ int main(int argc, char ** argv)
   BT::Groot2Publisher publisher(tree, port);
 
   while (rclcpp::ok()) {
-    tree.tickWhileRunning(std::chrono::milliseconds(1));
+    tree.tickWhileRunning(std::chrono::milliseconds(50));
   }
 
   rclcpp::shutdown();

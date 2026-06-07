@@ -135,15 +135,15 @@ ament_auto_add_library(robot_control SHARED
 )
 add_target_dependencies(robot_control)
 
-ament_auto_add_library(robot_gimbal_scan SHARED 
-    plugins/action/robot_gimbal_scan.cpp
-)
-add_target_dependencies(robot_gimbal_scan)
+# ament_auto_add_library(robot_gimbal_scan SHARED 
+#     plugins/action/robot_gimbal_scan.cpp
+# )
+# add_target_dependencies(robot_gimbal_scan)
 
-ament_auto_add_library(robot_chasses_spin SHARED 
-    plugins/action/robot_chasses_spin.cpp
-)
-add_target_dependencies(robot_chasses_spin)
+# ament_auto_add_library(robot_chasses_spin SHARED 
+#     plugins/action/robot_chasses_spin.cpp
+# )
+# add_target_dependencies(robot_chasses_spin)
 
 ament_auto_add_library(sub_robot_heat SHARED 
     plugins/action/sub_robot_heat.cpp
@@ -162,6 +162,11 @@ ament_auto_add_library(sub_robot_hurt SHARED
 
 add_target_dependencies(sub_robot_hurt)
 
+ament_auto_add_library(pub_nav2_goal SHARED 
+    plugins/action/pub_nav2_goal.cpp
+)
+
+add_target_dependencies(pub_nav2_goal)
 ament_auto_add_library(set_area SHARED 
     plugins/action/set_area.cpp
 )

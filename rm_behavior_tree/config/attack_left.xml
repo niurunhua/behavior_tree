@@ -96,7 +96,7 @@
               <RateController name="Retreat"
                               hz="1">
                 <SendGoal name="SupplyArea"
-                          goal_pose="-2.5;4.07;0; 0;0;0;1"
+                          goal_pose="-2;5;4.07;0:0;0;0;1"
                           action_name="navigate_to_pose"/>
               </RateController>
             </WhileDoElse>
